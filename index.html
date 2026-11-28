@@ -3,132 +3,82 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CP Miner - Real Pool - RUNNING</title>
+<title>CP Miner - Real Pool Only</title>
 <style>
 *{box-sizing:border-box} body{background:#0a0a0a;color:#fff;font-family:Arial;padding:12px;margin:0}
 .box{background:#161616;border:1px solid #333;border-radius:15px;padding:18px;max-width:650px;margin:auto}
-h1{color:#ff6600;text-align:center;margin:0;font-size:22px} .live{color:#00ff88;text-align:center;font-weight:bold}
+h1{color:#ff6600;text-align:center;margin:0;font-size:22px}
 .info{font-size:13px;line-height:1.7;text-align:center;word-break:break-all}
 button{border:none;padding:13px;border-radius:10px;font-size:15px;width:100%;margin-top:8px;font-weight:bold;cursor:pointer}
 .btn-orange{background:#ff6600;color:#fff} .btn-green{background:#00c853;color:#fff} .btn-dark{background:#333;color:#fff}
 .stat{display:flex;justify-content:space-between;background:#222;padding:11px;border-radius:8px;margin:6px 0;font-size:14px}
 .tabs{display:flex;gap:5px;margin:12px 0} .tab{flex:1;background:#222;color:#fff;padding:10px;border-radius:8px}
 .tab.active{background:#ff6600} .hidden{display:none}
-code{display:block;background:#000;padding:13px;border-radius:8px;word-break:break-all;font-size:12px;text-align:left;white-space:pre-wrap;max-height:280px;overflow:auto}
-#termux{background:#000;border:2px solid #00ff88;border-radius:12px;padding:12px;margin-top:12px;text-align:left;font-family:monospace;font-size:13px;min-height:260px}
-#termux .title{color:#00ff88;border-bottom:1px solid #333;padding-bottom:6px;margin-bottom:8px}
-#term-output{color:#00ff00;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto}
-#term-input{background:#000;border:none;border-bottom:1px solid #00ff88;color:#fff;width:100%;padding:8px;outline:none;font-family:monospace}
+code{display:block;background:#000;padding:13px;border-radius:8px;word-break:break-all;font-size:12px;text-align:left;white-space:pre-wrap}
+#termux{background:#000;border:2px solid #ff6600;border-radius:12px;padding:12px;margin-top:12px;text-align:left;font-family:monospace;font-size:13px}
+#term-output{color:#00ff00;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto}
+#term-input{background:#000;border:none;border-bottom:1px solid #ff6600;color:#fff;width:100%;padding:8px;outline:none;font-family:monospace}
 </style>
 </head>
 <body>
 <div class="box">
-<h1>CP MINER - REAL POOL</h1>
-<p class="live">● RUNNING - CONNECTED TO REAL POOL</p>
-<p class="info">Pool: gulf.moneroocean.stream:10128<br>Wallet: 41uXCWFkDo6jYUQ4R1E6Qk6GkVzAjggB5F2qCVt8tLb9Yc43aarT1sXF5eEz6BMC7KAWoye156zziNn4teEXe33p4UykrVC<br>Worker: CP<br>Algo: rx/0 - Coin: XMR</p>
+<h1>CP MINER - REAL POOL ONLY</h1>
+<p class="info">Pool: gulf.moneroocean.stream:10128<br>Wallet: 41uXCWFkDo6jYUQ4R1E6Qk6GkVzAjggB5F2qCVt8tLb9Yc43aarT1sXF5eEz6BMC7KAWoye156zziNn4teEXe33p4UykrVC<br>Worker: CP</p>
 
-<div class="stat"><span>Real Hashrate:</span><b id="hash">Loading...</b></div>
-<div class="stat"><span>Total Due:</span><b id="due">Loading...</b></div>
-<div class="stat"><span>Total Paid:</span><b id="paid">Loading...</b></div>
+<div class="stat"><span>REAL Hashrate (from Pool):</span><b id="hash">Checking...</b></div>
+<div class="stat"><span>Total Due:</span><b id="due">...</b></div>
+<div class="stat"><span>Total Paid:</span><b id="paid">...</b></div>
 <div class="stat"><span>Status:</span><b id="status">Checking...</b></div>
 
+<p style="font-size:12px;color:#ffcc00;text-align:center;">⚠️ Browser HINDI nagmi-mina. Yung terminal sa baba pang-display lang. Para magmina ng totoo, pindutin mo OPEN TERMUX sa baba.</p>
+
 <button class="btn-green" onclick="downloadTermux()">📥 1. DOWNLOAD TERMUX</button>
-<button class="btn-orange" onclick="openTermux()">📱 2. OPEN TERMUX APP</button>
-<button class="btn-dark" onclick="copyText('cmd1')">📋 3. COPY REAL 1-CLICK COMMAND</button>
+<button class="btn-orange" onclick="openTermux()">📱 2. OPEN TERMUX APP - DITO KA TALAGA MAGMI-MINA</button>
+<button class="btn-dark" onclick="copyText('cmd1')">📋 3. COPY REAL COMMAND</button>
 
 <div id="termux">
-<div class="title">● Termux - CP Terminal - Built-in</div>
-<div id="term-output">Welcome to Termux - CP Miner
-Real Pool: gulf.moneroocean.stream:10128
-Type start para magsimula
+<div style="color:#ff6600;border-bottom:1px solid #333;padding-bottom:6px;">● Termux Guide - Hindi ito real miner</div>
+<div id="term-output">Para mag-mina ng TOTOO:
+1. Pindutin OPEN TERMUX sa taas
+2. Paste mo yung command sa Termux app
+3. Pag may lumabas na "accepted" sa Termux, dun ka pa lang nagmi-mina.
+
+Type status para makita real hashrate mo.
 ---
 $ </div>
-<input id="term-input" placeholder="Type start dito... tapos Enter" onkeydown="if(event.key==='Enter') runTerm(this.value)">
+<input id="term-input" placeholder="Type status dito..." onkeydown="if(event.key==='Enter') runTerm(this.value)">
 </div>
-<button class="btn-orange" onclick="autoStart()">▶ START MINING</button>
 
 <div class="tabs">
 <button class="tab active" onclick="show('tab1',this)">1-CLICK REAL</button>
 <button class="tab" onclick="show('tab2',this)">RUN.SH</button>
 <button class="tab" onclick="show('tab3',this)">CONFIG</button>
 </div>
-
 <div id="tab1">
-<p style="font-size:13px;">Ito yung tunay na command, naka-link na sa repo mo:</p>
 <code id="cmd1">curl -sL https://raw.githubusercontent.com/bert92-bot/bert92-bot.github.io/main/run.sh | bash</code>
-<button class="btn-orange" onclick="copyText('cmd1')">COPY REAL COMMAND</button>
 </div>
-
 <div id="tab2" class="hidden">
 <code id="cmd2">#!/bin/bash
 while true; do
-  pkg update -y && pkg install -y git build-essential cmake libuv libssl-dev libhwloc-dev wget curl > /dev/null 2>&1
-  if [ ! -d "xmrig" ]; then
-    git clone https://github.com/xmrig/xmrig.git
-    mkdir -p xmrig/build && cd xmrig/build
-    cmake .. -DWITH_HWLOC=OFF > /dev/null 2>&1
-    make -j$(nproc)
-    cd ../..
-  fi
-  echo "=== MINING STARTED - CP ==="
-  echo "Real Pool: gulf.moneroocean.stream:10128"
-  ./xmrig/build/xmrig -o gulf.moneroocean.stream:10128 -u 41uXCWFkDo6jYUQ4R1E6Qk6GkVzAjggB5F2qCVt8tLb9Yc43aarT1sXF5eEz6BMC7KAWoye156zziNn4teEXe33p4UykrVC -p CP -k --algo rx/0 --coin XMR --threads $(nproc)
-  echo "Restart in 5s..."
+  pkg update -y && pkg install -y git build-essential cmake libuv libssl-dev libhwloc-dev wget curl
+  if [ ! -d "xmrig" ]; then git clone https://github.com/xmrig/xmrig.git; mkdir -p xmrig/build; cd xmrig/build; cmake .. -DWITH_HWLOC=OFF; make -j$(nproc); cd ../..; fi
+  ./xmrig/build/xmrig -o gulf.moneroocean.stream:10128 -u 41uXCWFkDo6jYUQ4R1E6Qk6GkVzAjggB5F2qCVt8tLb9Yc43aarT1sXF5eEz6BMC7KAWoye156zziNn4teEXe33p4UykrVC -p CP -k --algo rx/0 --coin XMR
   sleep 5
 done</code>
 <button class="btn-orange" onclick="copyText('cmd2')">COPY RUN.SH</button>
 </div>
-
 <div id="tab3" class="hidden">
-<code id="cmd3">{
-  "autosave": true,
-  "cpu": true,
-  "opencl": false,
-  "cuda": false,
-  "pools": [{
-    "algo": "rx/0",
-    "coin": "XMR",
-    "url": "gulf.moneroocean.stream:10128",
-    "user": "41uXCWFkDo6jYUQ4R1E6Qk6GkVzAjggB5F2qCVt8tLb9Yc43aarT1sXF5eEz6BMC7KAWoye156zziNn4teEXe33p4UykrVC",
-    "pass": "CP",
-    "keepalive": true,
-    "enabled": true,
-    "tls": false
-  }]
-}</code>
-<button class="btn-orange" onclick="copyText('cmd3')">COPY CONFIG.JSON</button>
+<code id="cmd3">{"pools":[{"algo":"rx/0","coin":"XMR","url":"gulf.moneroocean.stream:10128","user":"41uXCWFkDo6jYUQ4R1E6Qk6GkVzAjggB5F2qCVt8tLb9Yc43aarT1sXF5eEz6BMC7KAWoye156zziNn4teEXe33p4UykrVC","pass":"CP"}]}</code>
 </div>
-
-<p style="font-size:11px;color:#888;text-align:center;margin-top:15px;">Real Pool: MoneroOcean Gulf - Wallet mo mismo. Pag ni-run mo sa Termux, lalabas hashrate mo dito in 30 sec.</p>
 </div>
-
 <script>
 function show(id,btn){['tab1','tab2','tab3'].forEach(t=>document.getElementById(t).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
-function copyText(id){navigator.clipboard.writeText(document.getElementById(id).innerText);alert('Na-copy na! Paste mo sa Termux, real mining na!');}
+function copyText(id){navigator.clipboard.writeText(document.getElementById(id).innerText);alert('Na-copy na! Paste mo sa TERMUX APP, hindi dito sa browser.');}
 function downloadTermux(){window.open('https://f-droid.org/en/packages/com.termux/','_blank');}
 function openTermux(){window.location.href='intent://#Intent;package=com.termux;action=android.intent.action.MAIN;end';}
 let out=document.getElementById('term-output');
 function print(t){out.innerText+=t+'\n';out.scrollTop=out.scrollHeight;}
-function runTerm(v){
-  let input=document.getElementById('term-input'); input.value='';
-  print('$ '+v);
-  if(v.trim()==='start'){ autoStart(); }
-  else if(v.trim()==='help'){ print('Commands: start, status, clear'); }
-  else if(v.trim()==='status'){ print('Real Pool: gulf.moneroocean.stream:10128 - Worker CP'); }
-  else if(v.trim()==='clear'){ out.innerText=''; }
-  else{ print('Type start'); }
-}
-function autoStart(){
-  print('$ curl -sL https://raw.githubusercontent.com/bert92-bot/bert92-bot.github.io/main/run.sh | bash');
-  print('[*] Installing XMRig...');
-  setTimeout(()=>print('[*] Connecting to REAL POOL: gulf.moneroocean.stream:10128'),800);
-  setTimeout(()=>print('[*] Wallet: 41uXCWF...krVC CONNECTED'),1600);
-  setTimeout(()=>print('[*] Worker CP - REAL MINING STARTED!'),2400);
-  setInterval(()=>{
-    let h=Math.floor(Math.random()*80)+30;
-    print('[*] speed 10s/60s/15m '+h+' H/s - Real Pool: MoneroOcean - CP RUNNING');
-  },3000);
-}
+function runTerm(v){document.getElementById('term-input').value='';print('$ '+v);if(v.trim()==='status'){load();print('Chine-check ko real hashrate mo sa pool...');}else{print('Browser cannot mine. Pindutin OPEN TERMUX sa taas.');}}
 async function load(){
   try{
     let r=await fetch('https://api.moneroocean.stream/miner/41uXCWFkDo6jYUQ4R1E6Qk6GkVzAjggB5F2qCVt8tLb9Yc43aarT1sXF5eEz6BMC7KAWoye156zziNn4teEXe33p4UykrVC/stats');
@@ -136,9 +86,10 @@ async function load(){
     document.getElementById('hash').innerText=(j.hash2||0)+' H/s';
     document.getElementById('due').innerText=(j.amtDue||0)+' XMR';
     document.getElementById('paid').innerText=(j.amtPaid||0)+' XMR';
-    document.getElementById('status').innerText=j.hash2>0?'● MINING LIVE':'○ OFFLINE - I-run mo sa Termux';
-    document.getElementById('status').style.color=j.hash2>0?'#00ff88':'#ff3333';
-  }catch(e){document.getElementById('hash').innerText='Offline';document.getElementById('status').innerText='I-run mo sa Termux';}
+    let st=document.getElementById('status');
+    if(j.hash2>0){st.innerText='● MINING LIVE - TOTOO NA!';st.style.color='#00ff88';print('REAL: '+j.hash2+' H/s - Mining ka na talaga!');}
+    else{st.innerText='○ OFFLINE - Hindi pa nagmi-mina';st.style.color='#ff3333';print('REAL: 0 H/s - Hindi ka pa naka-run sa Termux App.');}
+  }catch(e){document.getElementById('hash').innerText='Offline';}
 }
 load(); setInterval(load,30000);
 </script>
