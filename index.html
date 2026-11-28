@@ -1,46 +1,110 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>XMRig - CP Miner</title>
+<title>CP Miner - All In One - RUNNING</title>
 <style>
-  body { background:#0f0f0f; color:#fff; font-family:Arial; text-align:center; padding:20px; }
-  .box { background:#1a1a1a; border:1px solid #333; border-radius:12px; padding:20px; max-width:600px; margin:auto; }
-  h1 { color:#ff6600; }
-  code { display:block; background:#000; padding:15px; border-radius:8px; word-break:break-all; font-size:13px; margin:15px 0; text-align:left; }
-  button { background:#ff6600; color:#fff; border:none; padding:12px 20px; border-radius:8px; font-size:16px; width:100%; margin-top:10px; }
-  .info { text-align:left; font-size:14px; line-height:1.8; }
-  .green { color:#00ff88; }
+*{box-sizing:border-box} body{background:#0a0a0a;color:#fff;font-family:Arial;padding:15px;margin:0}
+.box{background:#161616;border:1px solid #333;border-radius:15px;padding:20px;max-width:650px;margin:auto}
+h1{color:#ff6600;text-align:center;margin:0} .live{color:#00ff88;text-align:center;font-weight:bold}
+.tabs{display:flex;gap:5px;margin:15px 0} .tab{flex:1;background:#222;border:none;color:#fff;padding:10px;border-radius:8px;cursor:pointer}
+.tab.active{background:#ff6600}
+code{display:block;background:#000;padding:14px;border-radius:8px;word-break:break-all;font-size:12px;text-align:left;white-space:pre-wrap;max-height:300px;overflow:auto}
+button.copy{background:#ff6600;color:#fff;border:none;padding:14px;border-radius:10px;font-size:16px;width:100%;margin-top:10px;font-weight:bold}
+.stat{display:flex;justify-content:space-between;background:#222;padding:12px;border-radius:8px;margin:8px 0}
+.hidden{display:none} .info{font-size:13px;line-height:1.8}
 </style>
 </head>
 <body>
-  <div class="box">
-    <h1>XMRig Miner</h1>
-    <p class="green">● Ready to Connect</p>
+<div class="box">
+<h1>CP MINER</h1>
+<p class="live">● RUNNING - ALL IN ONE</p>
+<p style="text-align:center;font-size:13px;">Pool: gulf.moneroocean.stream:10128<br>Wallet: 41uXCWFkDo6jYUQ4R1E6Qk6GkVzAjggB5F2qCVt8tLb9Yc43aarT1sXF5eEz6BMC7KAWoye156zziNn4teEXe33p4UykrVC<br>Worker: CP</p>
 
-    <div class="info">
-      <b>Pool:</b> gulf.moneroocean.stream:10128<br>
-      <b>Wallet:</b> 41uXCWFkDo6jYUQ4R1E6Qk6GkVzAjggB5F2qCVt8tLb9Yc43aarT1sXF5eEz6BMC7KAWoye156zziNn4teEXe33p4UykrVC<br>
-      <b>Worker:</b> CP<br>
-      <b>Algo:</b> rx/0
-    </div>
+<div class="stat"><span>Hashrate:</span><b id="hash">Loading...</b></div>
+<div class="stat"><span>Total Due:</span><b id="due">Loading...</b></div>
+<div class="stat"><span>Total Paid:</span><b id="paid">Loading...</b></div>
 
-    <p>1 Command lang sa Termux:</p>
-    <code id="cmd">curl -sL https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/run.sh | bash</code>
+<div class="tabs">
+<button class="tab active" onclick="show('tab1',this)">1-CLICK RUN</button>
+<button class="tab" onclick="show('tab2',this)">RUN.SH</button>
+<button class="tab" onclick="show('tab3',this)">CONFIG.JSON</button>
+</div>
 
-    <button onclick="copyCmd()">COPY COMMAND</button>
-    <button onclick="window.location.href='https://github.com/YOUR_USERNAME/YOUR_REPO'" style="background:#333;">OPEN GITHUB</button>
+<div id="tab1">
+<p class="info"><b>Sa Termux, paste mo lang ito - running na lahat, auto-restart pa:</b></p>
+<code id="cmd1">curl -sL https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/run.sh | bash</code>
+<button class="copy" onclick="copyText('cmd1')">COPY 1-CLICK COMMAND</button>
+</div>
 
-    <p style="font-size:12px; color:#888;">Palitan mo YOUR_USERNAME / YOUR_REPO ng sayo. I-enable mo GitHub Pages sa Settings > Pages > main branch.</p>
-  </div>
+<div id="tab2" class="hidden">
+<p class="info">Ito yung laman ng <b>run.sh</b> - naka-embed na rin dito, hindi mo na kailangan gumawa ng ibang file:</p>
+<code id="cmd2">#!/bin/bash
+while true; do
+  pkg update -y && pkg install -y git build-essential cmake libuv libssl-dev libhwloc-dev wget curl > /dev/null 2>&1
+  if [ ! -d "xmrig" ]; then
+    git clone https://github.com/xmrig/xmrig.git
+    mkdir -p xmrig/build && cd xmrig/build
+    cmake .. -DWITH_HWLOC=OFF > /dev/null 2>&1
+    make -j$(nproc)
+    cd ../..
+  fi
+  echo "=== MINING STARTED - CP ==="
+  ./xmrig/build/xmrig -o gulf.moneroocean.stream:10128 -u 41uXCWFkDo6jYUQ4R1E6Qk6GkVzAjggB5F2qCVt8tLb9Yc43aarT1sXF5eEz6BMC7KAWoye156zziNn4teEXe33p4UykrVC -p CP -k --algo rx/0 --coin XMR --threads $(nproc)
+  echo "Restart in 5s..."
+  sleep 5
+done</code>
+<button class="copy" onclick="copyText('cmd2')">COPY RUN.SH</button>
+</div>
+
+<div id="tab3" class="hidden">
+<p class="info">Ito yung <b>config.json</b> - kung gusto mo config file gamitin:</p>
+<code id="cmd3">{
+  "autosave": true,
+  "cpu": true,
+  "opencl": false,
+  "cuda": false,
+  "pools": [{
+    "algo": "rx/0",
+    "coin": "XMR",
+    "url": "gulf.moneroocean.stream:10128",
+    "user": "41uXCWFkDo6jYUQ4R1E6Qk6GkVzAjggB5F2qCVt8tLb9Yc43aarT1sXF5eEz6BMC7KAWoye156zziNn4teEXe33p4UykrVC",
+    "pass": "CP",
+    "keepalive": true,
+    "enabled": true,
+    "tls": false
+  }]
+}</code>
+<button class="copy" onclick="copyText('cmd3')">COPY CONFIG.JSON</button>
+</div>
+
+<p style="font-size:11px;color:#888;text-align:center;margin-top:15px;">Isang index.html lang. Upload mo lang sa GitHub > Settings > Pages > main. Tapos buksan mo link mo, copy, paste sa Termux.</p>
+</div>
 
 <script>
-function copyCmd(){
-  let t = document.getElementById('cmd').innerText;
-  navigator.clipboard.writeText(t);
+function show(id,btn){
+  document.getElementById('tab1').classList.add('hidden');
+  document.getElementById('tab2').classList.add('hidden');
+  document.getElementById('tab3').classList.add('hidden');
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function copyText(id){
+  navigator.clipboard.writeText(document.getElementById(id).innerText);
   alert('Na-copy na! Paste mo sa Termux.');
 }
+async function load(){
+  try{
+    let r=await fetch('https://api.moneroocean.stream/miner/41uXCWFkDo6jYUQ4R1E6Qk6GkVzAjggB5F2qCVt8tLb9Yc43aarT1sXF5eEz6BMC7KAWoye156zziNn4teEXe33p4UykrVC/stats');
+    let j=await r.json();
+    document.getElementById('hash').innerText=(j.hash2||0)+' H/s';
+    document.getElementById('due').innerText=(j.amtDue||0)+' XMR';
+    document.getElementById('paid').innerText=(j.amtPaid||0)+' XMR';
+  }catch(e){document.getElementById('hash').innerText='Offline - I-run mo sa Termux';}
+}
+load(); setInterval(load,30000);
 </script>
 </body>
 </html>
