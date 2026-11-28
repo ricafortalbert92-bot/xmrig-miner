@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XMRig - CP Miner</title>
+<style>
+  body { background:#0f0f0f; color:#fff; font-family:Arial; text-align:center; padding:20px; }
+  .box { background:#1a1a1a; border:1px solid #333; border-radius:12px; padding:20px; max-width:600px; margin:auto; }
+  h1 { color:#ff6600; }
+  code { display:block; background:#000; padding:15px; border-radius:8px; word-break:break-all; font-size:13px; margin:15px 0; text-align:left; }
+  button { background:#ff6600; color:#fff; border:none; padding:12px 20px; border-radius:8px; font-size:16px; width:100%; margin-top:10px; }
+  .info { text-align:left; font-size:14px; line-height:1.8; }
+  .green { color:#00ff88; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <h1>XMRig Miner</h1>
+    <p class="green">● Ready to Connect</p>
+
+    <div class="info">
+      <b>Pool:</b> gulf.moneroocean.stream:10128<br>
+      <b>Wallet:</b> 41uXCWFkDo6jYUQ4R1E6Qk6GkVzAjggB5F2qCVt8tLb9Yc43aarT1sXF5eEz6BMC7KAWoye156zziNn4teEXe33p4UykrVC<br>
+      <b>Worker:</b> CP<br>
+      <b>Algo:</b> rx/0
+    </div>
+
+    <p>1 Command lang sa Termux:</p>
+    <code id="cmd">curl -sL https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/run.sh | bash</code>
+
+    <button onclick="copyCmd()">COPY COMMAND</button>
+    <button onclick="window.location.href='https://github.com/YOUR_USERNAME/YOUR_REPO'" style="background:#333;">OPEN GITHUB</button>
+
+    <p style="font-size:12px; color:#888;">Palitan mo YOUR_USERNAME / YOUR_REPO ng sayo. I-enable mo GitHub Pages sa Settings > Pages > main branch.</p>
+  </div>
+
+<script>
+function copyCmd(){
+  let t = document.getElementById('cmd').innerText;
+  navigator.clipboard.writeText(t);
+  alert('Na-copy na! Paste mo sa Termux.');
+}
+</script>
+</body>
+</html>
